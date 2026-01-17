@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MatchPulse Display</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #09122C;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  #teamNames {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    font-size: 70px;
+    font-weight: 600;
+    margin-bottom: 40px;
+  }
+
+  #teamAName { color: #872341; }
+  #teamBName { color: #BE3144; }
+
+  #score {
+    font-size: 140px;
+    font-weight: 700;
+    color: #E17564;
+    margin-bottom: 30px;
+  }
+
+  #time {
+    font-size: 80px;
+    color: #fff;
+  }
+
+  @media screen and (max-width: 768px){
+    #teamNames { font-size: 50px; gap: 40px; }
+    #score { font-size: 100px; }
+    #time { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="teamNames">
+  <span id="teamAName">Team A</span>
+  <span>-</span>
+  <span id="teamBName">Team B</span>
+</div>
+
+<div id="score">0 - 0</div>
+<div id="time">10:00</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="display.js"></script>
+</body>
+</html>

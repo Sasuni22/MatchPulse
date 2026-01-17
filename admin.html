@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MatchPulse Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0F0F0F;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 36px;
+    padding: 20px 0;
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    background-color: #232D3F;
+    font-weight: 600;
+  }
+
+  .card {
+    background-color: #232D3F;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section {
+    margin-bottom: 25px;
+    width: 100%;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  input, select {
+    width: 100%;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 8px;
+    outline: none;
+  }
+
+  .scoreboard {
+    font-size: 64px;
+    font-weight: 600;
+    color: #BE3144;
+    margin: 20px 0;
+  }
+
+  .scoreboard span {
+    margin: 0 40px;
+  }
+
+  #time {
+    font-size: 48px;
+    margin: 20px 0;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    font-size: 20px;
+    padding: 15px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+    color: #fff;
+  }
+
+  .teamA { background-color: #005B41; }
+  .teamB { background-color: #008170; }
+  .start { background-color: #872341; }
+  .reset { background-color: #BE3144; }
+
+  button:hover { opacity: 0.8; }
+
+</style>
+</head>
+<body>
+
+<h1>MatchPulse Admin Panel</h1>
+
+<div class="card">
+  <div class="section">
+    <label for="sport">Select Sport</label>
+    <select id="sport">
+      <option value="basketball">Basketball</option>
+      <option value="volleyball">Volleyball</option>
+      <option value="tabletennis">Table Tennis</option>
+      <option value="badminton">Badminton</option>
+      <option value="handball">Handball</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <label>Team Names</label>
+    <input type="text" id="teamAName" placeholder="Team A Name">
+    <input type="text" id="teamBName" placeholder="Team B Name">
+  </div>
+
+  <div class="scoreboard">
+    <span id="scoreA">0</span> - <span id="scoreB">0</span>
+  </div>
+
+  <div id="time">10:00</div>
+
+  <div class="buttons">
+    <button class="teamA" onclick="scoreA()">+ Team A</button>
+    <button class="teamB" onclick="scoreB()">+ Team B</button>
+    <button class="start" onclick="start()">Start</button>
+    <button class="reset" onclick="reset()">Reset</button>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
